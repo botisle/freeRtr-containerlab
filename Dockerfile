@@ -5,6 +5,7 @@ WORKDIR /root
 
 COPY ./install-deps.sh /root
 COPY ./install-rtr.sh /root
+COPY ./validate-rtr.sh /root/validate-rtr.sh
 COPY ./install-clean.sh /root
 
 ENV DEBUG=false
@@ -22,5 +23,7 @@ COPY ./hwdet-mgmt.sh /rtr
 COPY ./hwdet-dataplane.sh /rtr
 COPY ./start-rtr.sh /rtr
 COPY ./default.cfg /rtr/rtr-sw.txt
+
+RUN bash /root/validate-rtr.sh
 
 CMD /rtr/start-rtr.sh
