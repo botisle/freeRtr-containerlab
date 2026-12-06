@@ -1,6 +1,6 @@
 # freeRtr-containerlab 状況
 
-Phase 0〜1D-2はユーザー承認済み。Phase 1Eはユーザー承認済み。**Phase 2AのWorkstream B（A-4）のみ実装承認済み**。
+Phase 0〜1EとPhase 2A／2A.1はユーザー承認済み。**Workstream Bの製品commitは `f38b5544e1d2357d6cdfee8071144fa5a0c33ef8`**。Phase 2Bは未承認・未着手。 [引き継ぎ](docs/investigation/HANDOFF.md)
 
 ## 確認済み
 
@@ -48,6 +48,14 @@ Candidate 3で管理IPv6、pcapIntとp4emuの双方向IPv4/IPv6、ゼロリン�
 ## Phase 1E の結果
 
 2026-12-06 UTCの読み取り確認でupstream mainとPR #17 headは調査基準に一致し、PRはOpen・未マージ。現行公開workflowは `disabled_inactivity`、最新runはDocker #201。選定はA-1/A-3公開運用、A-4 installer、B-2a個別bind、B-3a graceful shutdownの4単位。B-2bはContainerlab管理のリンクとして運用手順と公式restartの回帰へ反映。停止の内部因果は未実証。追加runtime試験は実施していない。 [原因評価](docs/investigation/PHASE_1E_ROOT_CAUSE_AND_DESIGN.md) · [実装計画](docs/investigation/IMPLEMENTATION_PLAN.md) · [SPEC](SPEC.md)
+
+## Phase 2A の結果
+
+PR #17を基準に、必須配布物の失敗伝播とcleanup後の成果物ゲートを実装した。凍結入力のControlとTreatmentはビルド終了0で107成果物が一致。失敗系9件はDocker build終了1、任意成果物欠落は0。Dockerとrareゼロリンクで認証済みCLIと設定生成を確認した。製品差分は独立worktreeのレビュー待ち。 [Installer実装報告](docs/investigation/PHASE_2A_INSTALLER_IMPLEMENTATION.md)
+
+## Phase 2A.1 の結果
+
+P1のamd64固定ゲートとP2のJAR・checksum・既存成果物混入を修正した。小型fixture 25件、凍結入力でのR01–R04、既存異常系9件と追加staleケースを確認した。独立再レビューのsymlink・manifest改行指摘も反映済み。修正・再検証後にユーザーがレビュー結果と製品commitを承認した。 [再レビュー・修正報告](docs/investigation/PHASE_2A_REVIEW_CORRECTIONS.md)
 
 ## 次の作業と完了条件
 

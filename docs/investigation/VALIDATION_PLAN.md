@@ -59,6 +59,18 @@ Phase 1D-1承認後、Candidate 3の起動時系列、管理IPv6、pcapIntとp4e
 
 実施済み。証跡・固定ソースの照合で評価を収束し、追加runtime試験は不要と判断した。Phase 2では [SPECのR01〜R14](../../SPEC.md#受け入れ条件と回帰マトリクス) を受け入れ基準とし、Candidate 3のPhase 1C／1Dの正常動作を回帰基準にする。最初に変更前の観測点を確定し、Bの異常入力、Cのbindと書き込み障害、Dの停止・reloadを個別に評価。統合後にrareの管理IPv4/IPv6、両dataplane、設定、公式restart、destroyを再検証する。Aは署名済みdigestの昇格と失敗時の既存タグ保持を評価する。実レジストリでの確認は別途承認を要する。詳細は [原因評価](PHASE_1E_ROOT_CAUSE_AND_DESIGN.md) と [実装計画](IMPLEMENTATION_PLAN.md)。
 
+## Phase 2A — Workstream Bの検証
+
+R01–R03とR04のゼロリンク確認を実施した。ControlはPR #17 head、TreatmentはPR #17 + Installer差分。Phase 1Bの同一凍結配布物とamd64依存を用いたDocker試験、最終Dockerfileのライブビルド、隔離したゼロリンク回帰を分けた。失敗注入用fixtureとログは作業ツリー外に保管する。R05以降の統合回帰は後続Phaseの承認範囲で扱う。 [実装・検証報告](PHASE_2A_INSTALLER_IMPLEMENTATION.md)
+
+## Phase 2A.1 — レビュー指摘の限定再検証
+
+対象ABIのELF、JAR manifest、checksum形式、既存成果物と分離した新規検査を小型fixtureで確認。Phase 2Aの凍結入力で修正版を再ビルドし、R01の成果物一致、R02・R03の既存異常系9件とstaleケース、R04のDocker・rareゼロリンクを再確認した。非amd64の完全なビルドとruntimeは未検証。 [再検証報告](PHASE_2A_REVIEW_CORRECTIONS.md)
+
+## Phase 2A 最終化と引き継ぎ
+
+R01〜R04および異常系9件、2A.1の限定再検証と独立再レビューは承認済み。追加ビルド・runtime検証は実施せず、Phase 2Bは未承認・未着手。証跡・凍結入力の復元と次回の基準照合は [引き継ぎ](HANDOFF.md) を参照。
+
 ## Evidence
 
 raw evidence は Public Fork の外に保存する。以下は後続の検証でも使う構成例。Phase 1Bの実績は比較報告を参照。

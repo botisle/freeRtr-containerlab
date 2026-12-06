@@ -1,10 +1,10 @@
 # freeRtr-containerlab 仕様案
 
-**PHASE 2A APPROVED — WORKSTREAM B ONLY**
+**PHASE 2A COMPLETE — WORKSTREAM B COMMITTED**
 
 ## 範囲と基準
 
-対象はlinux/amd64のイメージ生成・公開、Dockerの起動・正常停止・reload、Containerlab v0.83.0のrare kindによるpcapInt/p4emu、通常のrunディレクトリと個別HW/SWファイルbind。承認済みの実装範囲はPhase 2AのWorkstream B（A-4）のみ。Workstream A・C・Dおよび後続Phaseは未承認。
+対象はlinux/amd64のイメージ生成・公開、Dockerの起動・正常停止・reload、Containerlab v0.83.0のrare kindによるpcapInt/p4emu、通常のrunディレクトリと個別HW/SWファイルbind。Phase 2AのWorkstream B（A-4）はレビュー承認・検証・commit済み（`f38b5544e1d2357d6cdfee8071144fa5a0c33ef8`）。Phase 2B、Workstream A・C・Dおよび後続Phaseは未承認・未着手。
 
 - 実験baselineとPhase 1E確認時のupstream mainは `249034c5f47b5de5dbb2b3ca3d27fe2e2b2740f2`。PR #17はOpen・未マージ、head `4563fc12237b71a0f3f4e1e694e50d4f8a8990d2`。
 - Candidate 3は同一baselineにPR #17を適用した正常系基準。freeRtr v26.12.6-cur、linux/amd64 manifest `sha256:062946a66828c339e94031e9c8ee621bc20e7414c4c5a2c313f55c7d2ba0dcfe`。新しい成果物の版、依存とdigestは個別に記録する。
